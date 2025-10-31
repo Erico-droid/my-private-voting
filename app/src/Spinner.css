@@ -1,0 +1,101 @@
+:root {
+  --spinner-size: 40px; /* smaller overall size */
+  --speed-outer: 0.4s;
+  --speed-inner: 0.3s;
+  --glow-color: #6ef0ff;
+  --accent-color: #8b5cf6;
+}
+
+.neo-spinner {
+  width: var(--spinner-size);
+  height: var(--spinner-size);
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+}
+
+/* 🔹 Tight outer rotating ring */
+.neo-spinner::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 55%; /* ring wraps very close to core */
+  height: 55%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, var(--glow-color) 0deg, transparent 140deg, var(--accent-color) 240deg, transparent 360deg);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), black calc(100% - 1px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 3px), black calc(100% - 1px));
+  animation: spin-ccw var(--speed-outer) linear infinite;
+  filter: blur(0.3px);
+  box-shadow: 0 0 6px rgba(110,240,255,0.3), 0 0 10px rgba(139,92,246,0.2);
+  transform-origin: 50% 50%;
+  z-index: 1;
+}
+
+/* 💠 Tiny bright inner core */
+.neo-spinner::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 18%;
+  height: 18%;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background:
+    radial-gradient(circle at 40% 35%, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.1) 30%, transparent 80%),
+    linear-gradient(135deg, rgba(139,92,246,0.9), rgba(110,240,255,0.75));
+  box-shadow:
+    0 0 8px rgba(110,240,255,0.4),
+    0 0 16px rgba(139,92,246,0.25),
+    inset 0 -3px 5px rgba(0,0,0,0.4);
+  z-index: 2;
+}
+
+/* 🌠 Small orbiting accent (close orbit) */
+.neo-spinner .accent {
+  position: absolute;
+  width: 8%;
+  height: 8%;
+  border-radius: 50%;
+  left: 50%;
+  top: 50%;
+  transform-origin: 50% calc(-90%);
+  background: radial-gradient(circle at 30% 30%, #fff 0%, var(--glow-color) 50%, transparent 100%);
+  box-shadow: 0 0 8px var(--glow-color), 0 0 14px rgba(139,92,246,0.25);
+  animation: spin-cw var(--speed-inner) linear infinite;
+  filter: blur(0.1px);
+  z-index: 3;
+}
+
+/* ✨ Optional shimmer */
+.neo-spinner .shimmer {
+  position: absolute;
+  width: 35%;
+  height: 35%;
+  border-radius: 50%;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: conic-gradient(from 140deg, rgba(255,255,255,0.0), rgba(255,255,255,0.25) 6%, transparent 25%);
+  mix-blend-mode: screen;
+  opacity: .7;
+  animation: subtle-rotate 1.6s linear infinite;
+  pointer-events: none;
+}
+
+/* 🔁 Animations */
+@keyframes spin-ccw {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to   { transform: translate(-50%, -50%) rotate(-360deg); }
+}
+@keyframes spin-cw {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to   { transform: translate(-50%, -50%) rotate(360deg); }
+}
+@keyframes subtle-rotate {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to   { transform: translate(-50%, -50%) rotate(360deg); }
+}
